@@ -515,7 +515,7 @@ class RandomWord:
             raise TypeError("word_max_length must be type int or None")
 
         if word_min_length is not None and word_max_length is not None:
-            if word_min_length > word_max_length != 0:
+            if word_min_length > word_max_length:
                 raise ValueError(
                     "word_min_length cannot be greater than word_max_length"
                 )
