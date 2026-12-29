@@ -109,6 +109,13 @@ class TestRandomWord:
         with pytest.raises(ValueError):
             gen.filter(word_min_length=20, word_max_length=5)
 
+    def test_filter_word_lengths_invalid_max_zero(self, gen):
+        """Test the filter method where word_max_length is 0 and less than
+        word_min_length (invalid)
+        """
+        with pytest.raises(ValueError):
+            gen.filter(word_min_length=5, word_max_length=0)
+
     def test_filter_word_lengths_negative(self, gen):
         """Test the filter method where word_min_length and word_max_length
         are invalid
